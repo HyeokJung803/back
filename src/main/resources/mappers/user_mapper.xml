@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.korit.perfume.mapper.UserMapper">
+
+    <resultMap id="UserResultMap" type="com.korit.perfume.entity.User">
+        <id property="userId" column="user_id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="email" column="email"/>
+        <result property="name" column="name"/>
+        <result property="nickname" column="nickname"/>
+        <result property="profileImg" column="profile_img" />
+        <result property="isVerified" column="is_verified" />
+        <result property="createDt" column="create_dt"/>
+        <result property="updateDt" column="update_dt"/>
+    </resultMap>
+
+    <sql id="userColumns">
+        user_id,
+        username,
+        password,
+        email,
+        name,
+        nickname,
+        profile_img,
+        is_verified,
+        create_dt,
+        update_dt
+    </sql>
+
+    <insert id="addUser" useGeneratedKeys="true" keyProperty="userId">
+        insert into
+        user_tb
+        (username, password, email, name, nickname, profile_img, is_verified, create_dt, update_dt)
+        values
+        (#{username}, #{password}, #{email}, #{name}, #{nickname}, "https://firebasestorage.googleapis.com/v0/b/react-board-yeop.firebasestorage.app/o/profile-img%2Fgenerated-image.png?alt=media&amp;token=845cb92f-4402-4d63-9a44-58b358656448", 0, now(), null)
+    </insert>
+
+    <select id="getUserByUserId" resultMap="UserResultMap">
+        select
+        <include refid="userColumns"/>
+        from user_tb
+        where user_id = #{userId}
+    </select>
+
+    <select id="getUserByUsername" resultMap="UserResultMap">
+        select
+        <include refid="userColumns"/>
+        from user_tb
+        where username = #{username}
+    </select>
+
+    <select id="getUserByEmail" resultMap="UserResultMap">
+        select
+        <include refid="userColumns"/>
+        from user_tb
+        where email = #{email}
+    </select>
+
+    <update id="updatePassword">
+        update
+        user_tb
+        set
+        password = #{password},
+        update_dt = now()
+        where
+        user_id = #{userId}
+    </update>
+
+    <update id="updateProfileImg" >
+        update
+        user_tb
+        set
+        profile_img = #{profileImg},
+        update_dt = now()
+        where
+        user_id = #{userId}
+    </update>
+
+    <update id="updateNickname" parameterType="com.korit.perfume.entity.User">
+        UPDATE user_tb SET nickname = #{nickname} WHERE user_id = #{userId}
+    </update>
+
+    <update id="markVerified">
+        update
+        user_tb
+        set
+        is_verified = 1,
+        update_dt = now()
+        where
+        user_id = #{userId}
+    </update>
+
+</mapper>

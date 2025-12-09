@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.korit.perfume.mapper.RecipeMapper">
+
+    <insert id="saveRecipe" parameterType="com.korit.perfume.entity.PerfumeRecipe" useGeneratedKeys="true" keyProperty="recipeId">
+        insert into
+        perfume_recipe_tb
+        values
+        (0, #{userId}, #{title}, #{recipeJson}, now(), null)
+    </insert>
+
+    <select id="getRecipesByUserId" parameterType="integer" resultType="com.korit.perfume.entity.PerfumeRecipe">
+        select
+        recipe_id,
+        user_id,
+        title,
+        recipe_json,
+        create_dt,
+        update_dt
+        from
+        perfume_recipe_tb
+        where
+        user_id = #{userId}
+        order by
+        create_dt desc
+    </select>
+
+    <select id="getRecipeByRecipeId" parameterType="integer" resultType="com.korit.perfume.entity.PerfumeRecipe">
+        select
+        recipe_id,
+        user_id,
+        title,
+        recipe_json,
+        create_dt,
+        update_dt
+        from
+        perfume_recipe_tb
+        where
+        recipe_id = #{recipeId}
+    </select>
+
+    <delete id="deleteRecipe">
+        delete from
+        perfume_recipe_tb
+        where
+        recipe_id = #{recipeId}
+        and
+        user_id = #{userId}
+    </delete>
+
+</mapper>
